@@ -1,0 +1,17 @@
+[Unit]
+Description=Gym Faaza — log sesi, kondisi badan, target (gym.istiqoomah.com)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=gym-log
+Image=localhost/gym-log:local
+PublishPort=127.0.0.1:18093:8080
+Memory=128M
+PidsLimit=128
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

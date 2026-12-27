@@ -1,0 +1,64 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import GymApp from "@/components/GymApp";
+import { SESSIONS, PROFILE } from "@/data/gym";
+
+const title = "Gym Faaza — 4 hari pertama, kondisi badan, target";
+const description =
+  "Catatan gym pribadi: profil dan kondisi badan (MCU, komposisi tubuh), log 4 sesi Full Body di Always Fit, tonase per sesi, target berat, aturan progressive overload, dan rencana Day 5.";
+const strength = SESSIONS.filter((s) => s.type === "strength").length;
+---
+
+<BaseLayout title={title} description={description}>
+  <header class="sticky top-0 z-30 border-b bg-background/85 backdrop-blur">
+    <div class="container-page flex h-14 items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-semibold">
+        <span class="grid size-8 place-items-center rounded-lg bg-primary text-sm text-primary-foreground">G</span>
+        Gym Faaza
+      </a>
+      <nav class="flex items-center gap-1 text-sm">
+        <a class="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground" href="#ringkasan">Ringkasan</a>
+        <a class="rounded-lg px-3 py-2 text-muted-foreground hover:text-foreground" href="#sesi">Sesi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="ringkasan" class="container-page pt-8 pb-2 sm:pt-12">
+      <h1 class="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        Gym yang sudah jalan — bukan rencana.
+      </h1>
+      <p class="mt-3 max-w-2xl text-muted-foreground">
+        {PROFILE.gym}, mulai {PROFILE.mulai}: {strength} sesi beban + 1 assessment PT dalam 6 hari. Profil, kondisi badan
+        dari MCU dan Body Comp, log tiap sesi dengan tonase, target, dan rencana sesi berikutnya.
+      </p>
+    </section>
+
+    <GymApp client:idle />
+
+    <section id="sesi" class="border-t bg-brand-desk/60 py-12">
+      <div class="container-page grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border bg-card p-5">
+          <h3 class="font-semibold">Angka dari catatan asli</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Semua beban, set, dan rep diambil dari log sesi di vault (Day 1–4). Tonase dihitung ulang dari beban × set × rep,
+            basis 2 sisi untuk gerakan per sisi.
+          </p>
+        </div>
+        <div class="rounded-2xl border bg-card p-5">
+          <h3 class="font-semibold">Bukan nasihat medis</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Halaman ini catatan pribadi. Angka MCU Sep 2025 dan Body Comp Nov 2026 belum diulang — cek lipid dan konsul
+            dokter sesuai saran MCU.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t py-8">
+    <div class="container-page text-sm text-muted-foreground">
+      <p>Gym Faaza — catatan pribadi. Centang rencana tersimpan di perangkat ini.</p>
+    </div>
+  </footer>
+</BaseLayout>
