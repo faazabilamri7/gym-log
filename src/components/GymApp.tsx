@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import {
   BODYCOMP,
+  BODYCOMP_GYM,
   GAPS,
   MCU,
   PLAN_DAY5,
@@ -334,6 +335,22 @@ function SessionCard({ s, prev }: { s: Session; prev: Session | null }) {
   );
 }
 
+function DetailRows({ rows }: { rows: [string, string, string][] }) {
+  return (
+    <div className="grid gap-x-6 sm:grid-cols-2">
+      {rows.map(([k, v, r]) => (
+        <div key={k} className="flex justify-between gap-2 border-b py-1 text-sm">
+          <span className="text-muted-foreground">{k}</span>
+          <span className="tabular">
+            {v}
+            {r && <span className="ml-1 text-xs text-muted-foreground">{r}</span>}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function KondisiPanel() {
   return (
     <div className="space-y-5 pt-6">
@@ -418,6 +435,73 @@ function KondisiPanel() {
         </div>
         <p className="text-sm text-muted-foreground">{BODYCOMP.hitung}</p>
         <p className="text-xs text-muted-foreground">Bioimpedance, bukan DEXA — pakai untuk tren, error ±3–5%.</p>
+      </Card>
+
+      <Card className="gap-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold">Komposisi tubuh — {BODYCOMP_GYM.tanggal}</h3>
+          <span className="text-xs text-muted-foreground">
+            {BODYCOMP_GYM.alat} · {BODYCOMP_GYM.waktu}
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {BODYCOMP_GYM.items.map((it) => (
+            <div key={it.label} className="rounded-xl border p-3">
+              <p className="text-xs text-muted-foreground">{it.label}</p>
+              <p className="mt-0.5 text-lg font-semibold tabular">{it.value}</p>
+              {it.note && <p className="text-[10px] text-muted-foreground">{it.note}</p>}
+            </div>
+          ))}
+        </div>
+        <p className="text-sm text-muted-foreground">{BODYCOMP_GYM.hitung}</p>
+        <details className="rounded-xl border p-3">
+          <summary className="cursor-pointer text-sm font-medium">
+            Detail cetak alat — komposisi, segmen, obesitas, saran
+          </summary>
+          <div className="mt-4 space-y-4">
+            <div>
+              <p className="mb-1 text-xs font-medium">Komposisi</p>
+              <DetailRows rows={BODYCOMP_GYM.komposisi} />
+            </div>
+            <div>
+              <p className="mb-1 text-xs font-medium">Segmen</p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b text-left text-xs text-muted-foreground">
+                      <th className="py-1.5 font-medium">Bagian</th>
+                      <th className="py-1.5 text-right font-medium">Otot</th>
+                      <th className="py-1.5 text-right font-medium">Lemak</th>
+                      <th className="py-1.5 text-right font-medium">Fat rate*</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {BODYCOMP_GYM.segmen.map(([b, o, l, r]) => (
+                      <tr key={b} className="border-b last:border-0">
+                        <td className="py-1.5">{b}</td>
+                        <td className="py-1.5 text-right tabular">{o} kg</td>
+                        <td className="py-1.5 text-right tabular">{l} kg</td>
+                        <td className="py-1.5 text-right tabular text-muted-foreground">{r}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-1 text-[10px] text-muted-foreground">
+                *rasio cetak alat, bukan % lemak tubuh. Jumlah segmen lebih kecil dari total karena kepala tidak diukur.
+              </p>
+            </div>
+            <div>
+              <p className="mb-1 text-xs font-medium">Obesitas</p>
+              <DetailRows rows={BODYCOMP_GYM.obesitas} />
+            </div>
+            <div>
+              <p className="mb-1 text-xs font-medium">Saran &amp; skor alat</p>
+              <DetailRows rows={BODYCOMP_GYM.saran} />
+            </div>
+          </div>
+        </details>
+        <p className="rounded-lg bg-brand-gold-soft p-3 text-xs text-muted-foreground">{BODYCOMP_GYM.banding}</p>
       </Card>
 
       <Card className="gap-3 p-5">

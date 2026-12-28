@@ -1,5 +1,5 @@
 // Data statis dari vault: 02-Areas/Gym-Log/*, 02-Areas/Kesehatan.md, 07-AI/Summaries/audit-gym-*.md
-// Angka per 27 Des 2026 (setelah Day 4).
+// Angka per 27 Des 2026 (setelah Day 4); komposisi tubuh alat gym 21 Des 2026.
 
 export const PROFILE = {
   nama: "Faaza Bil Amri",
@@ -68,10 +68,74 @@ export const BODYCOMP = {
   hitung: "Lemak 25,8 kg · lean 52,7 kg. Target 58,45 kg = body fat ±9,8% (terlalu rendah) → target realistis 62–65 kg.",
 };
 
+// Alat body composition gym, diukur 21 Des 2026 21:19 — tinggi input 160 cm (profil 163 cm)
+export const BODYCOMP_GYM = {
+  tanggal: "21 Des 2026",
+  waktu: "21:19",
+  alat: "Alat body composition gym — tinggi input 160 cm",
+  items: [
+    { label: "Berat", value: "80,8 kg", note: "BMI alat 31,5 · 30,4 di 163 cm" },
+    { label: "Lemak tubuh", value: "40,7 %", note: "32,9 kg · obese (target 10–20%)" },
+    { label: "Massa otot", value: "44,4 kg", note: "otot rangka 26,4 kg" },
+    { label: "Air tubuh", value: "35,0 kg", note: "43,3 % · ICW 21,9 · ECW 13,0" },
+    { label: "BMR", value: "1.402 kcal", note: "Katch-McArdle · lean 47,8 kg" },
+    { label: "VFAL", value: "13", note: "tinggi (rentang 1–9)" },
+    { label: "Skor", value: "55", note: "body age 17 (angka cetak alat)" },
+    { label: "Kontrol", value: "−24,4 kg", note: "lemak · otot 0 · berat ideal 56,3 kg" },
+  ],
+  komposisi: [
+    ["Berat", "80,8 kg", "47,9–64,7"],
+    ["Air tubuh", "35,0 kg", "31,6–38,6"],
+    ["Body fat", "32,9 kg", "6,8–13,6"],
+    ["Protein", "9,4 kg", "8,4–10,3"],
+    ["Massa otot", "44,4 kg", "40,6–55,8"],
+    ["Skeletal muscle", "26,4 kg", "23,8–29,1"],
+    ["Mineral", "3,4 kg", "2,9–3,5"],
+    ["Bone", "2,7 kg", "2,4–3,0"],
+    ["Remove fat", "47,8 kg", "41,1–51,1"],
+    ["Water ICW", "21,9 kg", "19,6–24,0"],
+    ["Water ECW", "13,0 kg", "12,0–14,7"],
+    ["Cell", "31,4 kg", "28,1–34,3"],
+    ["Subskin fat", "29,3 kg", ""],
+  ] as [string, string, string][],
+  segmen: [
+    ["Kaki kiri", "7,3", "4,5", "375,0 %"],
+    ["Kaki kanan", "7,2", "4,5", "375,0 %"],
+    ["Trunk", "21,5", "17,0", "485,7 %"],
+    ["Lengan kiri", "2,3", "1,8", "450,0 %"],
+    ["Lengan kanan", "2,3", "1,8", "450,0 %"],
+  ] as [string, string, string, string][],
+  obesitas: [
+    ["BMI", "31,5", "18,5–23,0"],
+    ["Fat rate", "40,7 %", "10,0–20,0"],
+    ["WHR", "1,0", "0,8–0,9"],
+    ["VFAL", "13", "1,0–9,0"],
+    ["Obesity", "143,0 %", "90,0–110,0"],
+    ["BMR", "1.402 kcal", "1.703–2.000"],
+    ["Subskin fat rate", "36,3 %", "8,6–16,7"],
+    ["Muscle rate", "55,0 %", ""],
+  ] as [string, string, string][],
+  saran: [
+    ["Body type", "Fat muscle", ""],
+    ["DCI", "1.822 kcal", ""],
+    ["Score", "55", ""],
+    ["Body age", "17", ""],
+    ["Ideal weight", "56,3 kg", ""],
+    ["Weight control", "−24,4 kg", ""],
+    ["Fat control", "−24,4 kg", ""],
+    ["Muscle control", "0,0 kg", ""],
+  ] as [string, string, string][],
+  hitung:
+    "Lemak 32,9 kg · lean 47,8 kg. BMI 31,5 di input 160 cm; di 163 cm 30,4. BMR 1.402 = Katch-McArdle (370 + 21,6 × 47,8). DCI 1.822 ≈ BMR × 1,3. Berat ideal 56,3 kg = BMI 22 di 160 cm — di 163 cm 58,45 kg (sama dengan target MCU).",
+  banding:
+    "Banding 30 Nov (alat berbeda): lemak 32,9 % / 25,8 kg → 40,7 % / 32,9 kg (+7,1 kg); otot 49,95 → 44,4 kg (−5,6 kg); air 35,3 → 35,0 kg. Lonjakan lemak +7 kg dalam 3 pekan tidak fisiologis → kemungkinan beda alat/metode. Pakai satu alat untuk tren, jangan bandingkan lintas alat.",
+};
+
 export const WEIGHTS: { date: string; kg: number; note: string }[] = [
   { date: "2025-09-13", kg: 80, note: "MCU pra-kerja" },
   { date: "2026-11-30", kg: 78.55, note: "Body Comp" },
   { date: "2026-12-20", kg: 79, note: "Timbangan rumah" },
+  { date: "2026-12-21", kg: 80.8, note: "Body composition (alat gym)" },
   { date: "2026-12-22", kg: 80.75, note: "Day 1" },
 ];
 

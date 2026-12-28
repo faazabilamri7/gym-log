@@ -2,7 +2,7 @@
 
 Catatan gym pribadi — Always Fit, mulai 22 Des 2026. Bukan OpenGym (sudah dihapus 26 Des).
 
-Isi: profil, kondisi badan (MCU 13 Sep 2025, Body Comp 30 Nov 2026, riwayat berat), log 4 sesi (Day 1–4) dengan tonase dihitung dari beban × set × rep, target (berat 62–65 kg, kalori, protein, frekuensi, tidur), aturan progressive overload, rencana Day 5 yang bisa dicentang, daftar gap.
+Isi: profil, kondisi badan (MCU 13 Sep 2025, Body Comp 30 Nov 2026 + body composition alat gym 21 Des 2026, riwayat berat), log 4 sesi (Day 1–4) dengan tonase dihitung dari beban × set × rep, target (berat 62–65 kg, kalori, protein, frekuensi, tidur), aturan progressive overload, rencana Day 5 yang bisa dicentang, daftar gap.
 
 Astro + TypeScript + React island + shadcn/ui + Tailwind v4. Data statis di `src/data/gym.ts` (sumber: vault `02-Areas/Gym-Log/*`, `02-Areas/Kesehatan.md`, `07-AI/Summaries/audit-gym-*.md`). Centang rencana + tema di `localStorage` (`gym:v1`).
 
