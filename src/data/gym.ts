@@ -161,6 +161,7 @@ export type Session = {
   exercises: Exercise[];
   cardio?: string;
   note?: string;
+  partial?: boolean;
 };
 
 export const SESSIONS: Session[] = [
@@ -237,6 +238,18 @@ export const SESSIONS: Session[] = [
     cardio: "Belum tercatat (rencana: sepeda statis 10–15 menit, level 1–2)",
     note: "Leg Press baru. RPE, istirahat, durasi, kardio kosong. Gap: tarik horizontal + shoulder press.",
   },
+  {
+    id: "d5",
+    day: 5,
+    date: "2026-12-30",
+    title: "PT Upper Body — Day 5",
+    focus: "Sesi dengan personal trainer — upper body (data parsial)",
+    type: "strength",
+    bw: 80.75,
+    partial: true,
+    exercises: [{ name: "Chest Press", load: 7.5, sets: 4, reps: 12 }],
+    note: "Baru tercatat Chest Press 7,5 kg 4×12. Barbell + gerakan lain belum disebut; RPE/istirahat/durasi/kardio kosong. Bukan Full Body rencana Day 5.",
+  },
 ];
 
 export const PLAN_DAY5: Exercise[] = [
@@ -248,6 +261,14 @@ export const PLAN_DAY5: Exercise[] = [
   { name: "Leg Extension", load: 12.5, sets: 2, reps: 12 },
   { name: "Prone Leg Curl", load: 15, sets: 2, reps: 12 },
   { name: "Glute Extension", load: 10, sets: 2, reps: 12, perSide: true },
+  { name: "Plank", load: 0, sets: 2, reps: 30, bodyweight: true, note: "30 dtk" },
+];
+
+export const PLAN_DAY6: Exercise[] = [
+  { name: "Shoulder Press", load: 10, sets: 2, reps: 10, note: "belum pernah — bahu depan/samping" },
+  { name: "Seated Row", load: 15, sets: 2, reps: 12, note: "belum pernah — tarik horizontal" },
+  { name: "Leg Press", load: 20, sets: 2, reps: 12, note: "10 kg/sisi" },
+  { name: "Leg Extension", load: 12.5, sets: 2, reps: 12 },
   { name: "Plank", load: 0, sets: 2, reps: 30, bodyweight: true, note: "30 dtk" },
 ];
 
@@ -294,8 +315,9 @@ export const GAPS = [
   "Tarik horizontal (Seated Row) belum pernah ada — punggung baru chin/dip (vertikal).",
   "Shoulder Press belum pernah ada — bahu depan/samping 0 set langsung.",
   "Paha depan hampir tidak terlatih: Leg Extension keluar, Leg Press baru 10 kg total.",
-  "RPE, istirahat, durasi sesi, kardio: 4 sesi berturut-turut kosong.",
+  "RPE, istirahat, durasi sesi, kardio: 5 sesi berturut-turut kosong.",
   "Berat belum ditimbang ulang sejak 22 Des (80,75 kg).",
+  "Day 5 hanya upper body (PT) — kaki + core kosong; data Day 5 parsial (barbell & gerakan lain belum tercatat).",
   "Variasi gerakan tinggi (4 keluar-masuk per sesi) — perbandingan antar sesi tidak apple-to-apple.",
 ];
 

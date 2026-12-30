@@ -9,7 +9,7 @@ import {
   BODYCOMP_GYM,
   GAPS,
   MCU,
-  PLAN_DAY5,
+  PLAN_DAY6,
   PROFILE,
   RULES,
   SESSIONS,
@@ -33,7 +33,7 @@ const TABS: [Tab, string, typeof Activity][] = [
   ["target", "Target & rencana", TargetIcon],
 ];
 
-const KEY = "gym:v1";
+const KEY = "gym:v2";
 
 export default function GymApp() {
   const [tab, setTab] = useState<Tab>("ringkasan");
@@ -111,7 +111,7 @@ function Ringkasan({ last, prev }: { last: Session; prev: Session }) {
     <div className="space-y-5 pt-6">
       <div>
         <Badge variant="secondary" className="font-normal">Always Fit · mulai 22 Des 2026</Badge>
-        <h2 className="mt-3 text-2xl font-semibold tracking-tight">Gym Faaza — 4 hari pertama</h2>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight">Gym Faaza — 5 hari pertama</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Full Body 3×/pekan · progres beban, komposisi tubuh, dan rencana sesi berikutnya.
         </p>
@@ -119,8 +119,8 @@ function Ringkasan({ last, prev }: { last: Session; prev: Session }) {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Sesi beban" value={`${strength.length}`} sub="+ 1 assessment PT" />
-        <Stat label="Tonase terakhir" value={fmtKg(tonase(last))} sub={`Day 4 · ${delta >= 0 ? "+" : ""}${fmtKg(delta)} (${pct >= 0 ? "+" : ""}${pct}%)`} accent />
-        <Stat label="Total set" value={`${SESSIONS.reduce((t, s) => t + totalSets(s), 0)}`} sub="4 sesi tercatat" />
+        <Stat label="Tonase terakhir" value={fmtKg(tonase(last))} sub={last.partial ? `Day ${last.day} · parsial — 1 gerakan tercatat` : `Day ${last.day} · ${delta >= 0 ? "+" : ""}${fmtKg(delta)} (${pct >= 0 ? "+" : ""}${pct}%)`} accent />
+        <Stat label="Total set" value={`${SESSIONS.reduce((t, s) => t + totalSets(s), 0)}`} sub="5 sesi tercatat" />
         <Stat label="Berat" value={`${PROFILE.berat.toLocaleString("id-ID")} kg`} sub={`BMI ${PROFILE.bmi.toLocaleString("id-ID")} · ${PROFILE.bmiKategori}`} />
       </div>
 
@@ -132,7 +132,7 @@ function Ringkasan({ last, prev }: { last: Session; prev: Session }) {
           </div>
           <TonaseChart />
           <p className="text-xs text-muted-foreground">
-            Day 1 1.540 → Day 3 2.555 (+65,9%) → Day 4 3.516 (+37,6%). Day 2 = assessment, tanpa tonase.
+            Day 1 1.540 → Day 3 2.555 (+65,9%) → Day 4 3.516 (+37,6%) → Day 5 360 (parsial, 1 gerakan). Day 2 = assessment, tanpa tonase.
           </p>
         </Card>
         <Card className="gap-4 p-5">
@@ -149,20 +149,20 @@ function Ringkasan({ last, prev }: { last: Session; prev: Session }) {
 
       <Card className="gap-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold">Sesi berikutnya — Day 5</h3>
-          <Badge variant="outline">Senin 28 Des (puasa) atau Selasa 29 Des</Badge>
+          <h3 className="font-semibold">Sesi berikutnya — Day 6</h3>
+          <Badge variant="outline">Kamis 31 Des atau Jumat 1 Jan (puasa)</Badge>
         </div>
         <p className="text-sm text-muted-foreground">
-          {PLAN_DAY5.length} gerakan · {PLAN_DAY5.reduce((t, e) => t + e.sets, 0)} set · RPE 7–8 · istirahat 60–90 dtk.
-          Prioritas: Shoulder Press + Seated Row (dua gap yang belum pernah terisi).
+          {PLAN_DAY6.length} gerakan · {PLAN_DAY6.reduce((t, e) => t + e.sets, 0)} set · RPE 7–8 · istirahat 60–90 dtk.
+          Prioritas: Shoulder Press + Seated Row (dua gap yang belum pernah terisi) + kaki (Day 5 upper body).
         </p>
         <div className="flex flex-wrap gap-2">
-          {PLAN_DAY5.slice(0, 5).map((e) => (
+          {PLAN_DAY6.slice(0, 5).map((e) => (
             <span key={e.name} className="rounded-full border px-3 py-1 text-xs">
               {e.name} · {loadText(e)}
             </span>
           ))}
-          <span className="rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground">+{PLAN_DAY5.length - 5} lagi</span>
+          <span className="rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground">+{PLAN_DAY6.length - 5} lagi</span>
         </div>
       </Card>
 
@@ -251,8 +251,8 @@ function SesiPanel() {
 }
 
 function SessionCard({ s, prev }: { s: Session; prev: Session | null }) {
-  const [open, setOpen] = useState(s.day === 4);
-  const delta = prev && prev.type === "strength" && s.type === "strength" ? tonase(s) - tonase(prev) : null;
+  const [open, setOpen] = useState(s.day === 5);
+  const delta = prev && prev.type === "strength" && s.type === "strength" && !s.partial ? tonase(s) - tonase(prev) : null;
   return (
     <Card className="gap-0 overflow-hidden p-0">
       <button
@@ -264,6 +264,7 @@ function SessionCard({ s, prev }: { s: Session; prev: Session | null }) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold">{s.title}</span>
             {s.type === "assessment" ? <Badge variant="secondary">Assessment</Badge> : <Badge variant="secondary">{totalSets(s)} set</Badge>}
+            {s.partial && <Badge variant="outline">Parsial</Badge>}
             {delta !== null && (
               <Badge variant="outline" className={cn(delta >= 0 ? "text-primary" : "text-destructive")}>
                 {delta >= 0 ? "+" : ""}
@@ -532,7 +533,7 @@ function KondisiPanel() {
 }
 
 function TargetPanel({ done, setDone }: { done: string[]; setDone: (fn: (d: string[]) => string[]) => void }) {
-  const totalSetsPlan = useMemo(() => PLAN_DAY5.reduce((t, e) => t + e.sets, 0), []);
+  const totalSetsPlan = useMemo(() => PLAN_DAY6.reduce((t, e) => t + e.sets, 0), []);
   const toggle = (name: string) => setDone((d) => (d.includes(name) ? d.filter((x) => x !== name) : [...d, name]));
   return (
     <div className="space-y-5 pt-6">
@@ -559,16 +560,16 @@ function TargetPanel({ done, setDone }: { done: string[]; setDone: (fn: (d: stri
 
       <Card className="gap-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-semibold">Rencana Day 5</h3>
+          <h3 className="font-semibold">Rencana Day 6</h3>
           <span className="text-xs text-muted-foreground">
-            {done.length}/{PLAN_DAY5.length} gerakan · {totalSetsPlan} set
+            {done.length}/{PLAN_DAY6.length} gerakan · {totalSetsPlan} set
           </span>
         </div>
         <p className="text-sm text-muted-foreground">
-          Senin 28 Des = puasa Daud (intensitas sedang) atau Selasa 29 Des. Centang saat dikerjakan — tersimpan di perangkat ini.
+          Day 5 (30 Des) = sesi PT upper body. Rencana ini untuk Day 6 — isi gap yang belum pernah jalan. Centang saat dikerjakan — tersimpan di perangkat ini.
         </p>
         <ul className="space-y-2">
-          {PLAN_DAY5.map((e) => {
+          {PLAN_DAY6.map((e) => {
             const on = done.includes(e.name);
             return (
               <li key={e.name}>

@@ -7,6 +7,7 @@ test("tonase per sesi cocok dengan dokumen vault", () => {
   expect(byDay[1]).toBe(1540);
   expect(byDay[3]).toBe(2555);
   expect(byDay[4]).toBe(3516);
+  expect(byDay[5]).toBe(360); // Day 5 parsial: Chest Press 7,5 × 4 × 12
 });
 
 test("total set", () => {
@@ -14,4 +15,5 @@ test("total set", () => {
   expect(byDay[1]).toBe(12);
   expect(byDay[3]).toBe(18);
   expect(byDay[4]).toBe(16);
+  expect(byDay[5]).toBe(4);
 });
